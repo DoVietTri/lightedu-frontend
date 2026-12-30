@@ -1,7 +1,6 @@
 import {
   LayoutDashboard,
   Settings,
-  ShoppingCart,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -15,29 +14,12 @@ export type NavItem = {
 
 export const navItems: NavItem[] = [
   { title: "Tổng quan", url: "/", icon: LayoutDashboard },
-  // {
-  //   title: "Người dùng",
-  //   icon: Users,
-  //   children: [
-  //     { title: "Danh sách", url: "/users" },
-  //     { title: "Vai trò", url: "/users/roles" },
-  //   ],
-  // },
-  // {
-  //   title: "Đơn hàng",
-  //   icon: ShoppingCart,
-  //   children: [
-  //     { title: "Tất cả đơn", url: "/orders" },
-  //     {
-  //       title: "Đổi trả",
-  //       children: [
-  //         { title: "Chờ duyệt", url: "/orders/returns/pending" },
-  //         { title: "Đã xử lý", url: "/orders/returns/done" },
-  //       ],
-  //     },
-  //   ],
-  // },
-  // { title: "Cài đặt", url: "/settings", icon: Settings },
+  {
+    title: "Người dùng",
+    icon: Users,
+    children: [{ title: "Danh sách", url: "/users" }],
+  },
+  { title: "Cài đặt", url: "/settings", icon: Settings },
 ];
 
 // Đường đi từ cấp 1 đến trang hiện tại, vd: [Đơn hàng, Đổi trả, Chờ duyệt]

@@ -59,11 +59,13 @@ export default function NavNode({
     return (
       <Item>
         {depth === 0 ? (
-          <SidebarMenuButton isActive={active} tooltip={item.title}>
+          <SidebarMenuButton asChild isActive={active} tooltip={item.title}>
             {link}
           </SidebarMenuButton>
         ) : (
-          <SidebarMenuSubButton isActive={active}>{link}</SidebarMenuSubButton>
+          <SidebarMenuSubButton asChild isActive={active}>
+            {link}
+          </SidebarMenuSubButton>
         )}
       </Item>
     );
@@ -80,6 +82,7 @@ export default function NavNode({
 
   return (
     <Collapsible
+      asChild
       open={expanded}
       onOpenChange={(open) => {
         // Sidebar đang thu gọn: mở sidebar trước để thấy menu con
@@ -90,7 +93,7 @@ export default function NavNode({
       }}
     >
       <Item>
-        <CollapsibleTrigger>
+        <CollapsibleTrigger asChild className="w-full">
           {depth === 0 ? (
             <SidebarMenuButton
               isActive={collapsed && active}
@@ -99,7 +102,7 @@ export default function NavNode({
               {content}
             </SidebarMenuButton>
           ) : (
-            <SidebarMenuSubButton>
+            <SidebarMenuSubButton asChild>
               <button type="button" className="w-full">
                 {content}
               </button>

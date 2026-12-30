@@ -4,6 +4,7 @@ import { RequireAuth } from "@/auth/RequireAuth";
 import { LoginPage } from "@/pages/LoginPage";
 import HomePage from "./pages/HomePage";
 import AdminLayout from "./layouts/AdminLayout";
+import UsersPage from "./pages/UsersPage";
 
 export default function App() {
   return (
@@ -16,10 +17,7 @@ export default function App() {
               <Route path="/" element={<HomePage />} />
             </Route>
             <Route element={<RequireAuth roles={["ADMIN"]} />}>
-              <Route
-                path="/accounts"
-                element={<p className="p-6">Trang quản lý tài khoản</p>}
-              />
+              <Route path="/users" element={<UsersPage />} />
             </Route>
           </Route>
         </Routes>
