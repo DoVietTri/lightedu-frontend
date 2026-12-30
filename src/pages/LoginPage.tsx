@@ -5,10 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { getErrorMessages, type ApiError } from "@/lib/api-error";
 
 export function LoginPage() {
   const { user, login } = useAuth();
-  const [error, setError] = useState("");
+  const [error, setError] = useState<string[]>([]);
   const [pending, setPending] = useState(false);
 
   if (user) return <Navigate to="/" replace />;
@@ -16,12 +17,13 @@ export function LoginPage() {
   async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    setError("");
+    setError([]);
     setPending(true);
     try {
       await login(String(data.get("phone")), String(data.get("password")));
     } catch (err) {
-      setError((err as Error).message);
+      const error = err as ApiError;
+      setError(getErrorMessages(error));
     } finally {
       setPending(false);
     }
@@ -55,10 +57,14 @@ export function LoginPage() {
                 required
               />
             </div>
-            {error && (
-              <p role="alert" className="text-sm text-red-600">
-                {error}
-              </p>
+            {error.length > 0 && (
+              <div className="grid gap-1">
+                {error.map((message, index) => (
+                  <p role="alert" className="text-sm text-red-600" key={index}>
+                    {message}
+                  </p>
+                ))}
+              </div>
             )}
             <Button type="submit" disabled={pending}>
               {pending ? "Đang đăng nhập..." : "Đăng nhập"}
