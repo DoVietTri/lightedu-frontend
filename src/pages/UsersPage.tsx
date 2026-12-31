@@ -4,18 +4,12 @@ import { Input } from "@/components/ui/input";
 import { CreateUserForm } from "@/components/users/CreateUserForm";
 import type { BranchData } from "@/types/branch";
 import { AppSelect } from "@/components/share/AppSelect";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
 import { ROLES, type UserData, type UserListData } from "@/types/user";
 import { DataTable, type DataTableColumn } from "@/components/share/DataTable";
 import { branchService } from "@/services/branch";
 import { userService } from "@/services/user";
 import { Badge } from "@/components/ui/badge";
+import { FormDialog } from "@/components/share/FormDialog";
 
 const NO_USERS: UserData[] = [];
 
@@ -31,7 +25,6 @@ export default function UsersPage() {
   const [data, setData] = useState<UserListData | null>(null);
   const [branches, setBranches] = useState<BranchData[]>([]);
   const [error, setError] = useState("");
-  const [creating, setCreating] = useState(false);
 
   useEffect(() => {
     branchService
@@ -92,6 +85,23 @@ export default function UsersPage() {
           </Badge>
         ),
       },
+      {
+        id: "actions",
+        header: "Thao tác",
+        cell: () => (
+          <div className="flex gap-2">
+            <Button variant="outline" size="sm">
+              Sửa thông tin
+            </Button>
+            <Button variant="outline" size="sm">
+              Cấp lại mật khẩu
+            </Button>
+            <Button variant="outline" size="sm">
+              Tạm dừng
+            </Button>
+          </div>
+        ),
+      },
     ],
     [],
   );
@@ -101,23 +111,17 @@ export default function UsersPage() {
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold">Người dùng</h1>
 
-        <Dialog open={creating} onOpenChange={setCreating}>
-          <DialogTrigger asChild>
-            <Button>Thêm người dùng</Button>
-          </DialogTrigger>
-          <DialogContent className="sm:max-w-xl" aria-describedby={undefined}>
-            <DialogHeader>
-              <DialogTitle>Thêm người dùng</DialogTitle>
-            </DialogHeader>
+        <FormDialog title="Thêm người dùng" label="Thêm người dùng">
+          {(close) => (
             <CreateUserForm
               branches={branches}
               onCreated={() => {
-                setCreating(false);
                 setVersion((v) => v + 1);
+                close();
               }}
             />
-          </DialogContent>
-        </Dialog>
+          )}
+        </FormDialog>
       </div>
 
       <div className="flex flex-wrap gap-2">
