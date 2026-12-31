@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { findTrail } from "@/config/nav";
-import { useAuth } from "@/auth/auth-context";
+import { useAuth } from "@/auth/authContext";
 
 export default function Header() {
   const { user, logout } = useAuth();

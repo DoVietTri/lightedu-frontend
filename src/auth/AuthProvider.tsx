@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { api } from "@/lib/api";
-import { AuthContext, type User } from "./auth-context";
+import { AuthContext } from "./authContext";
+import type { User } from "@/types/users";
+import { authService } from "@/services/auth";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -10,19 +11,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!sessionStorage.getItem("token")) return;
-    api<User>("/auth/me")
+    authService
+      .me()
       .then(setUser)
       .catch(() => sessionStorage.removeItem("token"))
       .finally(() => setLoading(false));
   }, []);
 
   async function login(phone: string, password: string) {
-    const { accessToken } = await api<{ accessToken: string }>("/auth/login", {
-      method: "POST",
-      body: JSON.stringify({ phone, password }),
-    });
+    const { accessToken } = await authService.login(phone, password);
     sessionStorage.setItem("token", accessToken);
-    setUser(await api<User>("/auth/me"));
+    setUser(await authService.me());
   }
 
   function logout() {

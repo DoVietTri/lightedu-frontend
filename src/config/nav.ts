@@ -2,6 +2,7 @@ import {
   LayoutDashboard,
   Settings,
   Users,
+  Houses,
   type LucideIcon,
 } from "lucide-react";
 
@@ -18,6 +19,11 @@ export const navItems: NavItem[] = [
     title: "Người dùng",
     icon: Users,
     children: [{ title: "Danh sách", url: "/users" }],
+  },
+  {
+    title: "Cơ sở & Vật chất",
+    icon: Houses,
+    children: [{ title: "Danh sách", url: "/branches" }],
   },
   { title: "Cài đặt", url: "/settings", icon: Settings },
 ];

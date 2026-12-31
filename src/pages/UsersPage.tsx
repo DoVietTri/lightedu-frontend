@@ -1,166 +1,167 @@
-import { useState } from "react";
-import UserFormDialog, {
-  type Role,
-  type User,
-  type UserInput,
-} from "@/components/users/UserFormDialog";
-import { Badge } from "@/components/ui/badge";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { CreateUserForm } from "@/components/users/CreateUserForm";
+import type { Branch } from "@/types/branches";
+import { AppSelect } from "@/components/share/AppSelect";
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { ROLES, type User, type UserList } from "@/types/users";
+import { DataTable } from "@/components/share/DataTable";
+import { userColumns } from "@/components/users/UserColumns";
+import { branchService } from "@/services/branch";
+import { userService } from "@/services/users";
 
-const ROLES: Record<Role, string> = {
-  admin: "Admin",
-  staff: "Giáo vụ",
-  teacher: "Giáo viên",
-};
-
-// Dữ liệu mẫu, thay bằng dữ liệu từ API
-const branches = [
-  { id: "cs1", name: "Cơ sở 1" },
-  { id: "cs2", name: "Cơ sở 2" },
-];
-const sampleUsers: User[] = [
-  {
-    id: "1",
-    name: "Nguyễn An",
-    email: "an@example.com",
-    phone: "0901234567",
-    role: "admin",
-    branchIds: ["cs1", "cs2"],
-    active: true,
-  },
-  {
-    id: "2",
-    name: "Trần Bình",
-    email: "binh@example.com",
-    phone: "0912345678",
-    role: "staff",
-    branchIds: ["cs1"],
-    active: true,
-  },
-  {
-    id: "3",
-    name: "Lê Chi",
-    email: "chi@example.com",
-    phone: "0987654321",
-    role: "teacher",
-    branchIds: ["cs2"],
-    active: true,
-  },
-];
+const NO_USERS: User[] = [];
 
 export default function UsersPage() {
-  const [users, setUsers] = useState(sampleUsers);
-  const [query, setQuery] = useState("");
-  const [editing, setEditing] = useState<User | "new" | null>(null);
+  const [filters, setFilters] = useState({
+    search: "",
+    role: "",
+    branchId: "",
+    isActive: "",
+  });
+  const [page, setPage] = useState(1);
+  const [version, setVersion] = useState(0);
+  const [data, setData] = useState<UserList | null>(null);
+  const [branches, setBranches] = useState<Branch[]>([]);
+  const [error, setError] = useState("");
+  const [creating, setCreating] = useState(false);
 
-  const q = query.trim().toLowerCase();
-  const rows = users.filter((u) =>
-    `${u.name} ${u.email} ${u.phone}`.toLowerCase().includes(q),
-  );
+  useEffect(() => {
+    branchService
+      .getList()
+      .then(setBranches)
+      .catch((e: Error) => setError(e.message));
+  }, []);
 
-  // TODO: gọi API tạo hoặc sửa tài khoản tại đây
-  function save(input: UserInput) {
-    setUsers((list) =>
-      editing && editing !== "new"
-        ? list.map((u) => (u.id === editing.id ? { ...u, ...input } : u))
-        : [...list, { ...input, id: crypto.randomUUID(), active: true }],
-    );
-    setEditing(null);
-  }
+  useEffect(() => {
+    let ignore = false;
+    const timer = setTimeout(() => {
+      const params = new URLSearchParams({ page: String(page), limit: "20" });
+      Object.entries(filters).forEach(
+        ([key, value]) => value && params.set(key, value),
+      );
+      userService
+        .getList(filters, page)
+        .then((result) => {
+          if (!ignore) {
+            setData(result);
+            setError("");
+          }
+        })
+        .catch((e: Error) => {
+          if (!ignore) setError(e.message);
+        });
+    }, 300);
+    return () => {
+      ignore = true;
+      clearTimeout(timer);
+    };
+  }, [filters, page, version]);
 
-  // TODO: gọi API khóa hoặc mở khóa tại đây
-  function toggle(target: User) {
-    setUsers((list) =>
-      list.map((u) => (u.id === target.id ? { ...u, active: !u.active } : u)),
-    );
+  function change(key: keyof typeof filters, value: string) {
+    setFilters((current) => ({ ...current, [key]: value }));
+    setPage(1);
   }
 
   return (
-    <>
-      <div className="flex flex-wrap justify-between gap-2">
+    <div className="grid gap-4">
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-semibold">Người dùng</h1>
+
+        <Dialog open={creating} onOpenChange={setCreating}>
+          <DialogTrigger asChild>
+            <Button>Thêm người dùng</Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-xl" aria-describedby={undefined}>
+            <DialogHeader>
+              <DialogTitle>Thêm người dùng</DialogTitle>
+            </DialogHeader>
+            <CreateUserForm
+              branches={branches}
+              onCreated={() => {
+                setCreating(false);
+                setVersion((v) => v + 1);
+              }}
+            />
+          </DialogContent>
+        </Dialog>
+      </div>
+
+      <div className="flex flex-wrap gap-2">
         <Input
-          className="max-w-sm"
-          placeholder="Tìm theo tên, email, số điện thoại"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          className="max-w-xs"
+          aria-label="Tìm kiếm"
+          placeholder="Tìm tên hoặc số điện thoại"
+          value={filters.search}
+          onChange={(e) => change("search", e.target.value)}
         />
-        <Button onClick={() => setEditing("new")}>Thêm tài khoản</Button>
-      </div>
-      <div className="rounded-lg border">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Họ tên</TableHead>
-              <TableHead>Vai trò</TableHead>
-              <TableHead>Cơ sở</TableHead>
-              <TableHead>Trạng thái</TableHead>
-              <TableHead className="text-right">Thao tác</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {rows.map((u) => (
-              <TableRow key={u.id}>
-                <TableCell>
-                  <p className="font-medium">{u.name}</p>
-                  <p className="text-xs text-muted-foreground">{u.email}</p>
-                </TableCell>
-                <TableCell>{ROLES[u.role]}</TableCell>
-                <TableCell>
-                  {branches
-                    .filter((b) => u.branchIds.includes(b.id))
-                    .map((b) => b.name)
-                    .join(", ")}
-                </TableCell>
-                <TableCell>
-                  <Badge variant={u.active ? "default" : "secondary"}>
-                    {u.active ? "Đang hoạt động" : "Đã khóa"}
-                  </Badge>
-                </TableCell>
-                <TableCell className="text-right">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setEditing(u)}
-                  >
-                    Sửa
-                  </Button>
-                  <Button variant="ghost" size="sm" onClick={() => toggle(u)}>
-                    {u.active ? "Khóa" : "Mở khóa"}
-                  </Button>
-                </TableCell>
-              </TableRow>
-            ))}
-            {rows.length === 0 && (
-              <TableRow>
-                <TableCell
-                  colSpan={5}
-                  className="h-24 text-center text-muted-foreground"
-                >
-                  Không có tài khoản phù hợp.
-                </TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
-      </div>
-      {editing && (
-        <UserFormDialog
-          user={editing === "new" ? undefined : editing}
-          roles={ROLES}
-          branches={branches}
-          onClose={() => setEditing(null)}
-          onSave={save}
+        <AppSelect
+          label="Vai trò"
+          value={filters.role || "all"}
+          items={{ all: "Mọi vai trò", ...ROLES }}
+          onChange={(v) => change("role", v === "all" ? "" : v)}
         />
+        <AppSelect
+          label="Cơ sở"
+          value={filters.branchId || "all"}
+          items={{
+            all: "Mọi cơ sở",
+            ...Object.fromEntries(branches.map((b) => [b.id, b.name])),
+          }}
+          onChange={(v) => change("branchId", v === "all" ? "" : v)}
+        />
+        <AppSelect
+          label="Trạng thái"
+          value={filters.isActive || "all"}
+          items={{
+            all: "Mọi trạng thái",
+            true: "Đang hoạt động",
+            false: "Đã khóa",
+          }}
+          onChange={(v) => change("isActive", v === "all" ? "" : v)}
+        />
+      </div>
+
+      {error && (
+        <p role="alert" className="text-red-600">
+          {error}
+        </p>
       )}
-    </>
+
+      <div className="overflow-x-auto rounded-lg border">
+        <DataTable
+          columns={userColumns}
+          data={data?.items ?? NO_USERS}
+          emptyText={data ? "Không có người dùng phù hợp" : "Đang tải..."}
+        />
+      </div>
+
+      <div className="flex items-center justify-end gap-3 text-sm">
+        <span>
+          {data?.total ?? 0} người · Trang {page}/{data?.totalPages || 1}
+        </span>
+        <Button
+          variant="outline"
+          disabled={page <= 1}
+          onClick={() => setPage(page - 1)}
+        >
+          Trước
+        </Button>
+        <Button
+          variant="outline"
+          disabled={page >= (data?.totalPages ?? 1)}
+          onClick={() => setPage(page + 1)}
+        >
+          Sau
+        </Button>
+      </div>
+    </div>
   );
 }

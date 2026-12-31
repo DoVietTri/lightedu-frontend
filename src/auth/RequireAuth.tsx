@@ -1,7 +1,8 @@
 import { Navigate, Outlet } from "react-router";
-import { useAuth, type Role } from "./auth-context";
+import { useAuth } from "./authContext";
+import type { RoleEnum } from "@/types/users";
 
-export function RequireAuth({ roles }: { roles?: Role[] }) {
+export function RequireAuth({ roles }: { roles?: RoleEnum[] }) {
   const { user, loading } = useAuth();
 
   if (loading) return <p className="p-6">Đang tải...</p>;

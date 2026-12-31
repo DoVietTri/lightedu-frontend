@@ -1,6 +1,6 @@
 import { useState, type SubmitEvent } from "react";
 import { Navigate } from "react-router";
-import { useAuth } from "@/auth/auth-context";
+import { useAuth } from "@/auth/authContext";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";

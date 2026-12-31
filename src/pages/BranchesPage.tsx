@@ -1,0 +1,114 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { BranchForm } from "@/components/branches/BranchForm";
+import { DataTable, type DataTableColumn } from "@/components/share/DataTable";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import type { Branch } from "@/types/branches";
+import { branchService } from "@/services/branch";
+import { FormDialog } from "@/components/share/FormDialog";
+import { RoomManager } from "@/components/branches/RoomManager";
+import { MemberManager } from "@/components/branches/MemberManager";
+
+export default function BranchesPage() {
+  const [branches, setBranches] = useState<Branch[]>([]);
+  const [error, setError] = useState("");
+
+  const load = useCallback(
+    () =>
+      branchService
+        .getList()
+        .then(setBranches)
+        .catch((e: Error) => setError(e.message)),
+    [],
+  );
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const columns = useMemo<DataTableColumn<Branch>[]>(
+    () => [
+      { accessorKey: "code", header: "Mã" },
+      { accessorKey: "name", header: "Tên cơ sở" },
+      { accessorKey: "address", header: "Địa chỉ" },
+      {
+        id: "status",
+        header: "Trạng thái",
+        cell: ({ row }) => (
+          <Badge variant={row.original.isActive ? "default" : "secondary"}>
+            {row.original.isActive ? "Hoạt động" : "Ngừng"}
+          </Badge>
+        ),
+      },
+      {
+        id: "actions",
+        header: "Thao tác",
+        cell: ({ row: { original: b } }) => (
+          <div className="flex gap-2">
+            <FormDialog title="Sửa cơ sở" label="Sửa">
+              {(close) => (
+                <BranchForm
+                  branch={b}
+                  onSaved={() => {
+                    close();
+                    void load();
+                  }}
+                />
+              )}
+            </FormDialog>
+            <FormDialog title={`Phòng học - ${b.name}`} label="Phòng học">
+              {() => <RoomManager branchId={b.id} />}
+            </FormDialog>
+            <FormDialog title={`Nhân sự - ${b.name}`} label="Nhân sự">
+              {() => <MemberManager branchId={b.id} />}
+            </FormDialog>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                branchService
+                  .save(
+                    {
+                      code: b.code,
+                      name: b.name,
+                      address: b.address ?? "",
+                      isActive: !b.isActive,
+                    },
+                    b.id,
+                  )
+                  .then(load)
+                  .catch((e: Error) => setError(e.message));
+              }}
+            >
+              {b.isActive ? "Ngừng" : "Mở lại"}
+            </Button>
+          </div>
+        ),
+      },
+    ],
+    [load],
+  );
+
+  return (
+    <div className="grid gap-4">
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-semibold">Cơ sở</h1>
+        <FormDialog title="Thêm cơ sở" label="Thêm cơ sở">
+          {(close) => (
+            <BranchForm
+              onSaved={() => {
+                close();
+                void load();
+              }}
+            />
+          )}
+        </FormDialog>
+      </div>
+      {error && (
+        <p role="alert" className="text-red-600">
+          {error}
+        </p>
+      )}
+      <DataTable columns={columns} data={branches} emptyText="Chưa có cơ sở" />
+    </div>
+  );
+}

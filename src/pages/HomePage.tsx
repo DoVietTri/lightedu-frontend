@@ -1,4 +1,4 @@
-import { useAuth } from "@/auth/auth-context";
+import { useAuth } from "@/auth/authContext";
 import { Button } from "@base-ui/react/button";
 
 const HomePage = () => {
