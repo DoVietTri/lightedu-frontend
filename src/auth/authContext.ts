@@ -1,10 +1,11 @@
-import type { User } from "@/types/users";
+import type { LoginPayload } from "@/types/auth";
+import type { UserData } from "@/types/user";
 import { createContext, useContext } from "react";
 
 export type AuthValue = {
-  user: User | null;
+  user: UserData | null;
   loading: boolean;
-  login: (phone: string, password: string) => Promise<void>;
+  login: (payload: LoginPayload) => Promise<void>;
   logout: () => void;
 };
 

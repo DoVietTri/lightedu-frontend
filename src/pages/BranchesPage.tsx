@@ -3,14 +3,14 @@ import { BranchForm } from "@/components/branches/BranchForm";
 import { DataTable, type DataTableColumn } from "@/components/share/DataTable";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import type { Branch } from "@/types/branches";
+import type { BranchData } from "@/types/branch";
 import { branchService } from "@/services/branch";
 import { FormDialog } from "@/components/share/FormDialog";
 import { RoomManager } from "@/components/branches/RoomManager";
 import { MemberManager } from "@/components/branches/MemberManager";
 
 export default function BranchesPage() {
-  const [branches, setBranches] = useState<Branch[]>([]);
+  const [branches, setBranches] = useState<BranchData[]>([]);
   const [error, setError] = useState("");
 
   const load = useCallback(
@@ -25,7 +25,7 @@ export default function BranchesPage() {
     void load();
   }, [load]);
 
-  const columns = useMemo<DataTableColumn<Branch>[]>(
+  const columns = useMemo<DataTableColumn<BranchData>[]>(
     () => [
       { accessorKey: "code", header: "Mã" },
       { accessorKey: "name", header: "Tên cơ sở" },

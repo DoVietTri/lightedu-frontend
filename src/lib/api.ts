@@ -1,4 +1,4 @@
-import type { ApiError } from "./api-error";
+import type { ApiError } from "./apiError";
 
 export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   const token = sessionStorage.getItem("token");

@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CreateUserForm } from "@/components/users/CreateUserForm";
-import type { Branch } from "@/types/branches";
+import type { BranchData } from "@/types/branch";
 import { AppSelect } from "@/components/share/AppSelect";
 import {
   Dialog,
@@ -11,13 +11,13 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { ROLES, type User, type UserList } from "@/types/users";
-import { DataTable } from "@/components/share/DataTable";
-import { userColumns } from "@/components/users/UserColumns";
+import { ROLES, type UserData, type UserListData } from "@/types/user";
+import { DataTable, type DataTableColumn } from "@/components/share/DataTable";
 import { branchService } from "@/services/branch";
-import { userService } from "@/services/users";
+import { userService } from "@/services/user";
+import { Badge } from "@/components/ui/badge";
 
-const NO_USERS: User[] = [];
+const NO_USERS: UserData[] = [];
 
 export default function UsersPage() {
   const [filters, setFilters] = useState({
@@ -28,8 +28,8 @@ export default function UsersPage() {
   });
   const [page, setPage] = useState(1);
   const [version, setVersion] = useState(0);
-  const [data, setData] = useState<UserList | null>(null);
-  const [branches, setBranches] = useState<Branch[]>([]);
+  const [data, setData] = useState<UserListData | null>(null);
+  const [branches, setBranches] = useState<BranchData[]>([]);
   const [error, setError] = useState("");
   const [creating, setCreating] = useState(false);
 
@@ -40,35 +40,61 @@ export default function UsersPage() {
       .catch((e: Error) => setError(e.message));
   }, []);
 
-  useEffect(() => {
+  const fetchUsers = useCallback(() => {
     let ignore = false;
+
     const timer = setTimeout(() => {
-      const params = new URLSearchParams({ page: String(page), limit: "20" });
-      Object.entries(filters).forEach(
-        ([key, value]) => value && params.set(key, value),
-      );
       userService
         .getList(filters, page)
         .then((result) => {
-          if (!ignore) {
-            setData(result);
-            setError("");
-          }
+          if (ignore) return;
+          setData(result);
+          setError("");
         })
         .catch((e: Error) => {
           if (!ignore) setError(e.message);
         });
     }, 300);
+
     return () => {
       ignore = true;
       clearTimeout(timer);
     };
-  }, [filters, page, version]);
+  }, [filters, page]);
+
+  useEffect(() => fetchUsers(), [fetchUsers, version]);
 
   function change(key: keyof typeof filters, value: string) {
     setFilters((current) => ({ ...current, [key]: value }));
     setPage(1);
   }
+
+  const columns = useMemo<DataTableColumn<UserListData["items"][number]>[]>(
+    () => [
+      { accessorKey: "fullName", header: "Họ tên" },
+      { accessorKey: "phone", header: "Số điện thoại" },
+      {
+        id: "role",
+        header: "Vai trò",
+        cell: ({ row }) => ROLES[row.original.role],
+      },
+      {
+        id: "branches",
+        header: "Cơ sở",
+        cell: ({ row }) => row.original.branches.map((b) => b.name).join(", "),
+      },
+      {
+        id: "isActive",
+        header: "Trạng thái",
+        cell: ({ row }) => (
+          <Badge variant={row.original.isActive ? "default" : "secondary"}>
+            {row.original.isActive ? "Hoạt động" : "Đã khóa"}
+          </Badge>
+        ),
+      },
+    ],
+    [],
+  );
 
   return (
     <div className="grid gap-4">
@@ -137,7 +163,7 @@ export default function UsersPage() {
 
       <div className="overflow-x-auto rounded-lg border">
         <DataTable
-          columns={userColumns}
+          columns={columns}
           data={data?.items ?? NO_USERS}
           emptyText={data ? "Không có người dùng phù hợp" : "Đang tải..."}
         />

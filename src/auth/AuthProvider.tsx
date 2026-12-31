@@ -1,10 +1,11 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { AuthContext } from "./authContext";
-import type { User } from "@/types/users";
+import type { UserData } from "@/types/user";
 import { authService } from "@/services/auth";
+import type { LoginPayload } from "@/types/auth";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<UserData | null>(null);
   const [loading, setLoading] = useState(
     () => !!sessionStorage.getItem("token"),
   );
@@ -18,8 +19,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .finally(() => setLoading(false));
   }, []);
 
-  async function login(phone: string, password: string) {
-    const { accessToken } = await authService.login(phone, password);
+  async function login(payload: LoginPayload) {
+    const { accessToken } = await authService.login(payload);
     sessionStorage.setItem("token", accessToken);
     setUser(await authService.me());
   }

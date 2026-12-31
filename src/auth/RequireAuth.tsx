@@ -1,6 +1,6 @@
 import { Navigate, Outlet } from "react-router";
 import { useAuth } from "./authContext";
-import type { RoleEnum } from "@/types/users";
+import type { RoleEnum } from "@/types/user";
 
 export function RequireAuth({ roles }: { roles?: RoleEnum[] }) {
   const { user, loading } = useAuth();

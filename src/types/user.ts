@@ -1,4 +1,4 @@
-import type { Branch } from "./branches";
+import type { BranchData } from "./branch";
 
 export enum RoleEnum {
   ADMIN = "ADMIN",
@@ -21,18 +21,33 @@ export enum ActiveStatusEnum {
   Inactive = "false",
 }
 
-export interface User {
+export interface UserData {
   id: string;
   phone: string;
   fullName: string;
   role: RoleEnum;
-  branches: Branch[];
+  branches: BranchData[];
   isActive: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
 
-export type UserInput = Omit<User, "id" | "active">;
+export interface UserFiltersParams {
+  search: string;
+  role: string;
+  branchId: string;
+  isActive: string;
+}
+
+export interface CreateUserPayload {
+  fullName: string;
+  phone: string;
+  password: string;
+  role: string;
+  branchIds: string[];
+}
+
+export type UserInput = Omit<UserData, "id" | "active">;
 
 export interface ListUsersParams {
   search?: string;
@@ -43,7 +58,11 @@ export interface ListUsersParams {
   limit: number;
 }
 
-export type UserList = { items: User[]; total: number; totalPages: number };
+export interface UserListData {
+  items: UserData[];
+  total: number;
+  totalPages: number;
+}
 
 export type UserFilterValues = Omit<ListUsersParams, "page" | "limit">;
 

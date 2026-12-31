@@ -1,11 +1,13 @@
 import { api } from "@/lib/api";
-import type { User } from "@/types/users";
+import type { LoginData, LoginPayload } from "@/types/auth";
+import type { UserData } from "@/types/user";
 
 export const authService = {
-  login: (phone: string, password: string) =>
-    api<{ accessToken: string }>("/auth/login", {
+  login: (payload: LoginPayload) =>
+    api<LoginData>("/auth/login", {
       method: "POST",
-      body: JSON.stringify({ phone, password }),
+      body: JSON.stringify(payload),
     }),
-  me: () => api<User>("/auth/me"),
+
+  me: () => api<UserData>("/auth/me"),
 };

@@ -2,13 +2,13 @@ import { useState, type SubmitEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { branchService } from "@/services/branch";
-import type { Branch } from "@/types/branches";
+import type { BranchData } from "@/types/branch";
 
 export function BranchForm({
   branch,
   onSaved,
 }: {
-  branch?: Branch;
+  branch?: BranchData;
   onSaved: () => void;
 }) {
   const [error, setError] = useState("");

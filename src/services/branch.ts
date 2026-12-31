@@ -1,31 +1,25 @@
 import { api } from "@/lib/api";
-import type { Branch } from "@/types/branches";
-
-export type BranchPayload = {
-  code: string;
-  name: string;
-  address: string;
-  isActive?: boolean;
-};
-export type RoomPayload = {
-  name: string;
-  capacity: number;
-  isActive?: boolean;
-};
+import type {
+  BranchData,
+  BranchPayload,
+  RoomData,
+  RoomPayload,
+} from "@/types/branch";
 
 export const branchService = {
-  getList: () => api<Branch[]>("/branches"),
+  getList: () => api<BranchData[]>("/branches"),
 
   save: (payload: BranchPayload, id?: string) =>
-    api<Branch>(id ? `/branches/${id}` : "/branches", {
+    api<BranchData>(id ? `/branches/${id}` : "/branches", {
       method: id ? "PATCH" : "POST",
       body: JSON.stringify(payload),
     }),
 
-  getRooms: (branchId: string) => api<Room[]>(`/branches/${branchId}/rooms`),
+  getRooms: (branchId: string) =>
+    api<RoomData[]>(`/branches/${branchId}/rooms`),
 
   saveRoom: (branchId: string, payload: RoomPayload, id?: string) =>
-    api<Room>(`/branches/${branchId}/rooms${id ? `/${id}` : ""}`, {
+    api<RoomData>(`/branches/${branchId}/rooms${id ? `/${id}` : ""}`, {
       method: id ? "PATCH" : "POST",
       body: JSON.stringify(payload),
     }),

@@ -13,20 +13,36 @@ export type NavItem = {
   children?: NavItem[];
 };
 
-export const navItems: NavItem[] = [
-  { title: "Tổng quan", url: "/", icon: LayoutDashboard },
+export interface NavGroup {
+  label: string;
+  items: NavItem[];
+}
+
+export const navGroups: NavGroup[] = [
   {
-    title: "Người dùng",
-    icon: Users,
-    children: [{ title: "Danh sách", url: "/users" }],
+    label: "Khu vực quản trị",
+    items: [
+      { title: "Tổng quan", url: "/", icon: LayoutDashboard },
+      {
+        title: "Cán bộ & Giáo viên",
+        icon: Users,
+        children: [{ title: "Danh sách", url: "/users" }],
+      },
+      {
+        title: "Cơ sở & Vật chất",
+        icon: Houses,
+        children: [{ title: "Danh sách", url: "/branches" }],
+      },
+    ],
   },
   {
-    title: "Cơ sở & Vật chất",
-    icon: Houses,
-    children: [{ title: "Danh sách", url: "/branches" }],
+    label: "Hệ thống",
+    items: [{ title: "Cài đặt", url: "/settings", icon: Settings }],
   },
-  { title: "Cài đặt", url: "/settings", icon: Settings },
 ];
+
+// Gộp mọi nhóm lại, dùng cho breadcrumb và route
+export const navItems = navGroups.flatMap((group) => group.items);
 
 // Đường đi từ cấp 1 đến trang hiện tại, vd: [Đơn hàng, Đổi trả, Chờ duyệt]
 export function findTrail(path: string, items = navItems): NavItem[] {

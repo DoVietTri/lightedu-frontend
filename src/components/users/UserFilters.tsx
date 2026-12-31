@@ -6,14 +6,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import type { Branch } from "@/types/branches";
+import type { BranchData } from "@/types/branch";
 import {
   ActiveStatusEnum,
   type RoleEnum,
   type UserFilterValues,
-} from "@/types/users";
+} from "@/types/user";
 
-const ALL = "all"; // Radix Select không cho phép value rỗng
+const ALL = "all";
 
 interface FilterSelectProps {
   label: string;
@@ -46,7 +46,7 @@ function FilterSelect({ label, value, options, onChange }: FilterSelectProps) {
 interface Props {
   values: UserFilterValues;
   roles: Record<RoleEnum, string>;
-  branches: Branch[];
+  branches: BranchData[];
   onChange: (patch: Partial<UserFilterValues>) => void;
 }
 

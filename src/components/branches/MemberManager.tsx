@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
-import { RoleEnum, type UserList } from "@/types/users";
-import { userService } from "@/services/users";
+import { RoleEnum, type UserListData } from "@/types/user";
+import { userService } from "@/services/user";
 import { branchService } from "@/services/branch";
 
 export function MemberManager({ branchId }: { branchId: string }) {
   const [search, setSearch] = useState("");
-  const [users, setUsers] = useState<UserList["items"]>([]);
+  const [users, setUsers] = useState<UserListData["items"]>([]);
   const [pending, setPending] = useState("");
   const [error, setError] = useState("");
 

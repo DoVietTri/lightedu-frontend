@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState, type SubmitEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import type { Room } from "@/types/branches";
+import type { RoomData } from "@/types/branch";
 import { branchService } from "@/services/branch";
 
 export function RoomManager({ branchId }: { branchId: string }) {
-  const [rooms, setRooms] = useState<Room[]>([]);
+  const [rooms, setRooms] = useState<RoomData[]>([]);
   const [error, setError] = useState("");
 
   const load = useCallback(
@@ -20,7 +20,7 @@ export function RoomManager({ branchId }: { branchId: string }) {
     void load();
   }, [load]);
 
-  async function save(e: SubmitEvent<HTMLFormElement>, room?: Room) {
+  async function save(e: SubmitEvent<HTMLFormElement>, room?: RoomData) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
@@ -41,7 +41,7 @@ export function RoomManager({ branchId }: { branchId: string }) {
     }
   }
 
-  function toggle(room: Room) {
+  function toggle(room: RoomData) {
     branchService
       .saveRoom(
         branchId,

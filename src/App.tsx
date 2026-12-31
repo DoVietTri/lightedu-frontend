@@ -5,8 +5,9 @@ import { LoginPage } from "@/pages/LoginPage";
 import HomePage from "./pages/HomePage";
 import AdminLayout from "./layouts/AdminLayout";
 import UsersPage from "./pages/UsersPage";
-import { RoleEnum } from "./types/users";
+import { RoleEnum } from "./types/user";
 import BranchesPage from "./pages/BranchesPage";
+import SettingsPage from "./pages/SettingsPage";
 
 export default function App() {
   return (
@@ -19,10 +20,14 @@ export default function App() {
               <Route path="/" element={<HomePage />} />
             </Route>
             <Route element={<RequireAuth roles={[RoleEnum.ADMIN]} />}>
-              <Route path="/branches" element={<BranchesPage />} />
+              <Route path="/users" element={<UsersPage />} />
             </Route>
             <Route element={<RequireAuth roles={[RoleEnum.ADMIN]} />}>
-              <Route path="/users" element={<UsersPage />} />
+              <Route path="/branches" element={<BranchesPage />} />
+            </Route>
+
+            <Route element={<RequireAuth roles={[RoleEnum.ADMIN]} />}>
+              <Route path="/settings" element={<SettingsPage />} />
             </Route>
           </Route>
         </Routes>

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { getErrorMessages, type ApiError } from "@/lib/api-error";
+import { getErrorMessages, type ApiError } from "@/lib/apiError";
 
 export function LoginPage() {
   const { user, login } = useAuth();
@@ -20,7 +20,10 @@ export function LoginPage() {
     setError([]);
     setPending(true);
     try {
-      await login(String(data.get("phone")), String(data.get("password")));
+      await login({
+        phone: String(data.get("phone")),
+        password: String(data.get("password")),
+      });
     } catch (err) {
       const error = err as ApiError;
       setError(getErrorMessages(error));

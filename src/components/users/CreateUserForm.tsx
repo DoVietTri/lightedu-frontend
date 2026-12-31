@@ -1,10 +1,10 @@
 import { useState, type SubmitEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import type { Branch } from "@/types/branches";
-import { RoleEnum, ROLES } from "@/types/users";
+import type { BranchData } from "@/types/branch";
+import { RoleEnum, ROLES } from "@/types/user";
 import { AppSelect } from "../share/AppSelect";
-import { userService } from "@/services/users";
+import { userService } from "@/services/user";
 import {
   Field,
   FieldGroup,
@@ -25,7 +25,7 @@ export function CreateUserForm({
   branches,
   onCreated,
 }: {
-  branches: Branch[];
+  branches: BranchData[];
   onCreated: () => void;
 }) {
   const [error, setError] = useState("");
