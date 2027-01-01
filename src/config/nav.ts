@@ -5,6 +5,7 @@ import {
   Users,
   Houses,
   UserGroup,
+  School,
   type LucideIcon,
 } from "lucide-react";
 
@@ -40,7 +41,7 @@ export const navGroups: NavGroup[] = [
         ],
       },
       {
-        title: "Cơ sở & Vật chất",
+        title: "Cơ sở & Phòng học",
         icon: Houses,
         roles: [RoleEnum.ADMIN, RoleEnum.STAFF, RoleEnum.TEACHER],
         children: [
@@ -52,7 +53,7 @@ export const navGroups: NavGroup[] = [
         ],
       },
       {
-        title: "Học viên",
+        title: "Học viên & Phụ huynh",
         icon: UserGroup,
         roles: [RoleEnum.ADMIN, RoleEnum.STAFF],
         children: [
@@ -60,6 +61,18 @@ export const navGroups: NavGroup[] = [
             title: "Danh sách",
             url: "/students",
             roles: [RoleEnum.ADMIN, RoleEnum.STAFF],
+          },
+        ],
+      },
+      {
+        title: "Lớp học & Ghi danh",
+        icon: School,
+        roles: [RoleEnum.ADMIN, RoleEnum.STAFF, RoleEnum.TEACHER],
+        children: [
+          {
+            title: "Danh sách",
+            url: "/classes",
+            roles: [RoleEnum.ADMIN, RoleEnum.STAFF, RoleEnum.TEACHER],
           },
         ],
       },

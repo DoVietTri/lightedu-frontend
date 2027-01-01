@@ -10,6 +10,7 @@ import SettingsPage from "./pages/SettingsPage";
 import type { ReactNode } from "react";
 import { ADMIN_PANEL_ROLES, canAccess, flattenNav } from "./config/nav";
 import StudentsPage from "./pages/StudentsPage";
+import ClassesPage from "./pages/ClassesPage";
 
 const pages: Record<string, ReactNode> = {
   "/": <HomePage />,
@@ -17,6 +18,7 @@ const pages: Record<string, ReactNode> = {
   "/branches": <BranchesPage />,
   "/settings": <SettingsPage />,
   "/students": <StudentsPage />,
+  "/classes": <ClassesPage />,
 };
 
 export default function App() {
