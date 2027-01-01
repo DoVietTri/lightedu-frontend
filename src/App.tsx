@@ -9,12 +9,14 @@ import BranchesPage from "./pages/BranchesPage";
 import SettingsPage from "./pages/SettingsPage";
 import type { ReactNode } from "react";
 import { ADMIN_PANEL_ROLES, canAccess, flattenNav } from "./config/nav";
+import StudentsPage from "./pages/StudentsPage";
 
 const pages: Record<string, ReactNode> = {
   "/": <HomePage />,
   "/users": <UsersPage />,
   "/branches": <BranchesPage />,
   "/settings": <SettingsPage />,
+  "/students": <StudentsPage />,
 };
 
 export default function App() {

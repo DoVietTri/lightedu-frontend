@@ -4,6 +4,7 @@ import {
   Settings,
   Users,
   Houses,
+  UserGroup,
   type LucideIcon,
 } from "lucide-react";
 
@@ -47,6 +48,18 @@ export const navGroups: NavGroup[] = [
             title: "Danh sách",
             url: "/branches",
             roles: [RoleEnum.ADMIN, RoleEnum.STAFF, RoleEnum.TEACHER],
+          },
+        ],
+      },
+      {
+        title: "Học viên",
+        icon: UserGroup,
+        roles: [RoleEnum.ADMIN, RoleEnum.STAFF],
+        children: [
+          {
+            title: "Danh sách",
+            url: "/students",
+            roles: [RoleEnum.ADMIN, RoleEnum.STAFF],
           },
         ],
       },
