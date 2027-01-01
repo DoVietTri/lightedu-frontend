@@ -8,10 +8,17 @@ import {
   SidebarMenu,
   SidebarRail,
 } from "@/components/ui/sidebar";
-import { navGroups } from "@/config/nav";
+import { filterNav, navGroups } from "@/config/nav";
 import NavNode from "./NavNode";
+import { useAuth } from "@/auth/authContext";
 
 export default function AppSidebar() {
+  const { user } = useAuth();
+  const groups = user
+    ? navGroups
+        .map((g) => ({ ...g, items: filterNav(g.items, user.role) }))
+        .filter((g) => g.items.length > 0)
+    : [];
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>
@@ -25,7 +32,7 @@ export default function AppSidebar() {
         </div>
       </SidebarHeader>
       <SidebarContent>
-        {navGroups.map((group) => (
+        {groups.map((group) => (
           <SidebarGroup key={group.label}>
             <SidebarGroupLabel className="uppercase">
               {group.label}

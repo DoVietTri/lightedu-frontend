@@ -88,19 +88,21 @@ export default function UsersPage() {
       {
         id: "actions",
         header: "Thao tác",
-        cell: () => (
-          <div className="flex gap-2">
-            <Button variant="outline" size="sm">
-              Sửa thông tin
-            </Button>
-            <Button variant="outline" size="sm">
-              Cấp lại mật khẩu
-            </Button>
-            <Button variant="outline" size="sm">
-              Tạm dừng
-            </Button>
-          </div>
-        ),
+        cell: ({ row: { original: u } }) => {
+          return (
+            <div className="flex gap-2">
+              <Button variant="outline" size="sm">
+                Sửa thông tin
+              </Button>
+              <Button variant="outline" size="sm">
+                Cấp lại mật khẩu
+              </Button>
+              <Button variant="outline" size="sm">
+                {u.isActive ? "Ngừng" : "Mở lại"}
+              </Button>
+            </div>
+          );
+        },
       },
     ],
     [],

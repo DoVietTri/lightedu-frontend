@@ -5,9 +5,17 @@ import { LoginPage } from "@/pages/LoginPage";
 import HomePage from "./pages/HomePage";
 import AdminLayout from "./layouts/AdminLayout";
 import UsersPage from "./pages/UsersPage";
-import { RoleEnum } from "./types/user";
 import BranchesPage from "./pages/BranchesPage";
 import SettingsPage from "./pages/SettingsPage";
+import type { ReactNode } from "react";
+import { ADMIN_PANEL_ROLES, canAccess, flattenNav } from "./config/nav";
+
+const pages: Record<string, ReactNode> = {
+  "/": <HomePage />,
+  "/users": <UsersPage />,
+  "/branches": <BranchesPage />,
+  "/settings": <SettingsPage />,
+};
 
 export default function App() {
   return (
@@ -15,19 +23,22 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
-          <Route element={<AdminLayout />}>
-            <Route element={<RequireAuth />}>
-              <Route path="/" element={<HomePage />} />
-            </Route>
-            <Route element={<RequireAuth roles={[RoleEnum.ADMIN]} />}>
-              <Route path="/users" element={<UsersPage />} />
-            </Route>
-            <Route element={<RequireAuth roles={[RoleEnum.ADMIN]} />}>
-              <Route path="/branches" element={<BranchesPage />} />
-            </Route>
-
-            <Route element={<RequireAuth roles={[RoleEnum.ADMIN]} />}>
-              <Route path="/settings" element={<SettingsPage />} />
+          <Route element={<RequireAuth roles={ADMIN_PANEL_ROLES} />}>
+            <Route element={<AdminLayout />}>
+              {flattenNav().map(({ url }) => (
+                <Route
+                  key={url}
+                  element={
+                    <RequireAuth
+                      roles={ADMIN_PANEL_ROLES.filter((r) =>
+                        canAccess(url!, r),
+                      )}
+                    />
+                  }
+                >
+                  <Route path={url} element={pages[url!]} />
+                </Route>
+              ))}
             </Route>
           </Route>
         </Routes>

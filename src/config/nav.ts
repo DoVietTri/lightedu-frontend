@@ -1,3 +1,4 @@
+import { RoleEnum } from "@/types/user";
 import {
   LayoutDashboard,
   Settings,
@@ -11,6 +12,7 @@ export type NavItem = {
   url?: string; // chỉ khai báo cho mục không có menu con
   icon?: LucideIcon; // nên có ở cấp 1
   children?: NavItem[];
+  roles: RoleEnum[];
 };
 
 export interface NavGroup {
@@ -22,24 +24,54 @@ export const navGroups: NavGroup[] = [
   {
     label: "Khu vực quản trị",
     items: [
-      { title: "Tổng quan", url: "/", icon: LayoutDashboard },
+      {
+        title: "Tổng quan",
+        url: "/",
+        icon: LayoutDashboard,
+        roles: [RoleEnum.ADMIN, RoleEnum.STAFF, RoleEnum.TEACHER],
+      },
       {
         title: "Cán bộ & Giáo viên",
         icon: Users,
-        children: [{ title: "Danh sách", url: "/users" }],
+        roles: [RoleEnum.ADMIN],
+        children: [
+          { title: "Danh sách", url: "/users", roles: [RoleEnum.ADMIN] },
+        ],
       },
       {
         title: "Cơ sở & Vật chất",
         icon: Houses,
-        children: [{ title: "Danh sách", url: "/branches" }],
+        roles: [RoleEnum.ADMIN, RoleEnum.STAFF, RoleEnum.TEACHER],
+        children: [
+          {
+            title: "Danh sách",
+            url: "/branches",
+            roles: [RoleEnum.ADMIN, RoleEnum.STAFF, RoleEnum.TEACHER],
+          },
+        ],
       },
     ],
   },
   {
     label: "Hệ thống",
-    items: [{ title: "Cài đặt", url: "/settings", icon: Settings }],
+    items: [
+      {
+        title: "Cài đặt",
+        url: "/settings",
+        icon: Settings,
+        roles: [RoleEnum.ADMIN],
+      },
+    ],
   },
 ];
+
+export const ADMIN_PANEL_ROLES = [
+  RoleEnum.ADMIN,
+  RoleEnum.STAFF,
+  RoleEnum.TEACHER,
+]; // được vào trang quản trị
+
+export const ADMIN_ONLY = [RoleEnum.ADMIN];
 
 // Gộp mọi nhóm lại, dùng cho breadcrumb và route
 export const navItems = navGroups.flatMap((group) => group.items);
@@ -57,4 +89,21 @@ export function findTrail(path: string, items = navItems): NavItem[] {
 // Tất cả mục có url, dùng để tạo route
 export function flattenNav(items = navItems): NavItem[] {
   return items.flatMap((i) => (i.children ? flattenNav(i.children) : [i]));
+}
+
+export function canAccess(url: string, role: RoleEnum) {
+  const trail = findTrail(url);
+  // con thừa hưởng giới hạn của cha
+  return (
+    trail.length > 0 && trail.every((i) => !i.roles || i.roles.includes(role))
+  );
+}
+
+export function filterNav(items: NavItem[], role: RoleEnum): NavItem[] {
+  return items
+    .filter((i) => !i.roles || i.roles.includes(role))
+    .map((i) =>
+      i.children ? { ...i, children: filterNav(i.children, role) } : i,
+    )
+    .filter((i) => !i.children || i.children.length > 0);
 }
