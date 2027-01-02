@@ -37,45 +37,25 @@ export const navGroups: NavGroup[] = [
         title: "Cán bộ & Giáo viên",
         icon: Users,
         roles: [RoleEnum.ADMIN],
-        children: [
-          { title: "Danh sách", url: "/users", roles: [RoleEnum.ADMIN] },
-        ],
+        url: "/users",
       },
       {
         title: "Cơ sở & Phòng học",
         icon: Houses,
         roles: [RoleEnum.ADMIN, RoleEnum.STAFF, RoleEnum.TEACHER],
-        children: [
-          {
-            title: "Danh sách",
-            url: "/branches",
-            roles: [RoleEnum.ADMIN, RoleEnum.STAFF, RoleEnum.TEACHER],
-          },
-        ],
+        url: "/branches",
       },
       {
         title: "Học viên & Phụ huynh",
         icon: UserGroup,
         roles: [RoleEnum.ADMIN, RoleEnum.STAFF],
-        children: [
-          {
-            title: "Danh sách",
-            url: "/students",
-            roles: [RoleEnum.ADMIN, RoleEnum.STAFF],
-          },
-        ],
+        url: "/students",
       },
       {
         title: "Lớp học & Ghi danh",
         icon: School,
         roles: [RoleEnum.ADMIN, RoleEnum.STAFF, RoleEnum.TEACHER],
-        children: [
-          {
-            title: "Danh sách",
-            url: "/classes",
-            roles: [RoleEnum.ADMIN, RoleEnum.STAFF, RoleEnum.TEACHER],
-          },
-        ],
+        url: "/classes",
       },
       {
         title: "Lịch học",
@@ -83,12 +63,12 @@ export const navGroups: NavGroup[] = [
         roles: [RoleEnum.ADMIN, RoleEnum.STAFF, RoleEnum.TEACHER],
         children: [
           {
-            title: "Dạng danh sách",
+            title: "Danh sách",
             url: "/schedule",
             roles: [RoleEnum.ADMIN, RoleEnum.STAFF, RoleEnum.TEACHER],
           },
           {
-            title: "Dạng lịch",
+            title: "Lịch",
             url: "/schedule-v2",
             roles: [RoleEnum.ADMIN, RoleEnum.STAFF, RoleEnum.TEACHER],
           },
