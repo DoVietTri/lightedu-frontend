@@ -7,6 +7,8 @@ import { AppSelect } from "../share/AppSelect";
 import { userService } from "@/services/user";
 import {
   Field,
+  FieldContent,
+  FieldDescription,
   FieldGroup,
   FieldLabel,
   FieldLegend,
@@ -94,7 +96,12 @@ export function CreateUserForm({
             <FieldLabel key={b.id} htmlFor={`branch-${b.id}`}>
               <Field orientation="horizontal">
                 <Checkbox id={`branch-${b.id}`} name="branchIds" value={b.id} />
-                <FieldTitle>{b.name}</FieldTitle>
+                <FieldContent>
+                  <FieldTitle>{b.name}</FieldTitle>
+                  {b.address && (
+                    <FieldDescription>{b.address}</FieldDescription>
+                  )}
+                </FieldContent>
               </Field>
             </FieldLabel>
           ))}

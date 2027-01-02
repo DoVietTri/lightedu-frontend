@@ -11,6 +11,24 @@ import type { SessionData } from "@/types/schedule";
 import type { RoomData } from "@/types/branch";
 import type { SlotDefaults } from "./SessionForm";
 
+import "@fullcalendar/react/themes/classic/palette.css";
+import "./schedule-calendar.css";
+
+const eventColors = {
+  normal: {
+    color: "var(--primary)",
+    contrastColor: "var(--primary-foreground)",
+  },
+  cancelled: {
+    color: "var(--muted-foreground)",
+    contrastColor: "var(--background)",
+  },
+  substitute: {
+    color: "var(--event-substitute)",
+    contrastColor: "var(--event-substitute-foreground)",
+  },
+};
+
 type Props = {
   sessions: SessionData[];
   rooms: RoomData[];
@@ -50,7 +68,10 @@ export function ScheduleCalendar({
       start: `${s.date}T${s.startTime}`,
       end: `${s.date}T${s.endTime}`,
       editable: canEdit && !s.isCancelled,
-      color: s.isCancelled ? "#9ca3af" : s.substituteId ? "#b45309" : "#176b5b",
+      // color: s.isCancelled ? "#9ca3af" : s.substituteId ? "#b45309" : "#176b5b",
+      ...eventColors[
+        s.isCancelled ? "cancelled" : s.substituteId ? "substitute" : "normal"
+      ],
     };
   });
   const find = (id: string) => sessions.find((s) => s.id === id);
@@ -69,6 +90,7 @@ export function ScheduleCalendar({
 
   return (
     <FullCalendar
+      buttonClass="fc-shadcn-button"
       plugins={[timeGridPlugin, dayGridPlugin, interactionPlugin, classicTheme]}
       locale={viLocale}
       initialView={window.innerWidth < 768 ? "timeGridDay" : "timeGridWeek"}

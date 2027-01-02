@@ -10,6 +10,8 @@ import { RoomManager } from "@/components/branches/RoomManager";
 import { MemberManager } from "@/components/branches/MemberManager";
 import { useAuth } from "@/auth/authContext";
 import { RoleEnum } from "@/types/user";
+import { activeClass } from "@/config/defineClass";
+import { Plus } from "lucide-react";
 
 export default function BranchesPage() {
   const [branches, setBranches] = useState<BranchData[]>([]);
@@ -87,7 +89,10 @@ export default function BranchesPage() {
         id: "status",
         header: "Trạng thái",
         cell: ({ row }) => (
-          <Badge variant={row.original.isActive ? "default" : "secondary"}>
+          <Badge
+            variant={row.original.isActive ? "default" : "secondary"}
+            className={row.original.isActive ? activeClass : ""}
+          >
             {row.original.isActive ? "Hoạt động" : "Ngừng"}
           </Badge>
         ),
@@ -101,7 +106,11 @@ export default function BranchesPage() {
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold">Cơ sở</h1>
         {user?.role === RoleEnum.ADMIN && (
-          <FormDialog title="Thêm cơ sở" label="Thêm cơ sở">
+          <FormDialog
+            title="Thêm cơ sở"
+            label="Thêm cơ sở"
+            prefixIcon={<Plus />}
+          >
             {(close) => (
               <BranchForm
                 onSaved={() => {

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useState } from "react";
 
 import { SessionForm } from "@/components/schedules/SessionForm";
 import { WeeklyManager } from "@/components/schedules/WeeklyManager";
@@ -14,6 +14,7 @@ import { branchService } from "@/services/branch";
 import { classService } from "@/services/class";
 import { scheduleService } from "@/services/schedule";
 import type { SessionData } from "@/types/schedule";
+import { Separator } from "@/components/ui/separator";
 
 export default function SchedulePage() {
   const { user } = useAuth();
@@ -90,15 +91,17 @@ export default function SchedulePage() {
         key={s.id}
         className={`rounded-md border p-2 text-sm ${s.isCancelled ? "opacity-50" : ""}`}
       >
-        <p className={`font-medium ${s.isCancelled ? "line-through" : ""}`}>
+        <p
+          className={`font-medium mb-1 ${s.isCancelled ? "line-through" : ""}`}
+        >
           {s.class.name}
         </p>
-        <p>
+        <p className="text-xs mb-2">
           {s.startTime.slice(0, 5)}–{s.endTime.slice(0, 5)} ·{" "}
           {rooms.find((r) => r.id === s.roomId)?.name}
         </p>
         {teacher && (
-          <p>
+          <p className="mb-1">
             {teacher.fullName}
             {s.substituteId && " (dạy thay)"}
           </p>
@@ -202,20 +205,35 @@ export default function SchedulePage() {
         </p>
       )}
 
-      <div className="grid gap-3 md:grid-cols-7">
-        {Object.entries(WEEKDAYS).map(([day, name]) => {
+      <div className="grid gap-2 md:grid-cols-[repeat(7,minmax(0,1fr)_auto)]">
+        {Object.entries(WEEKDAYS).map(([day, name], index) => {
           const date = addDays(monday, Number(day) - 1);
           const list = sessions.filter((s) => s.date === date);
+          const isLast = index === Object.entries(WEEKDAYS).length - 1;
           return (
-            <section key={date} className="grid content-start gap-2">
-              <h2 className="text-sm font-semibold">
-                {name}
-                <br />
-                {showDate(date)}
-              </h2>
-              {list.map(card)}
-              {!list.length && <p className="text-sm">Không có buổi</p>}
-            </section>
+            <Fragment key={date}>
+              <section className="grid content-start gap-2">
+                <h2 className="text-sm font-semibold mb-4 text-center">
+                  {name}
+                  <br />
+                  {showDate(date)}
+                </h2>
+                {list.map(card)}
+                {!list.length && (
+                  <p className="text-sm text-center">Không có buổi</p>
+                )}
+              </section>
+
+              {!isLast && (
+                <>
+                  <Separator orientation="horizontal" className="md:hidden" />
+                  <Separator
+                    orientation="vertical"
+                    className="hidden h-auto md:block"
+                  />
+                </>
+              )}
+            </Fragment>
           );
         })}
       </div>

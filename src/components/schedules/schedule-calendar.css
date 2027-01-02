@@ -1,0 +1,75 @@
+/* Nối biến màu của FullCalendar (theme classic) vào token shadcn.
+   Light/dark tự đổi theo class .dark, không cần data-color-scheme. */
+:root,
+.dark {
+  /* nút toolbar: kiểu outline của shadcn */
+  --fc-classic-button: var(--background);
+  --fc-classic-button-border: color-mix(
+    in oklab,
+    var(--foreground) 30%,
+    var(--background)
+  );
+  --fc-classic-button-strong: color-mix(
+    in oklab,
+    var(--foreground) 12%,
+    var(--background)
+  ); /* hover + đang chọn */
+  --fc-classic-button-strong-border: color-mix(
+    in oklab,
+    var(--foreground) 40%,
+    var(--background)
+  );
+  --fc-classic-button-disabled-opacity: 0.7;
+  --fc-classic-button-foreground: var(--foreground);
+  --fc-classic-button-outline: var(--ring);
+  --fc-classic-button-radius: calc(var(--radius) - 2px);
+
+  --fc-classic-primary: var(--primary);
+  --fc-classic-primary-foreground: var(--primary-foreground);
+
+  /* nền */
+  --fc-classic-background: var(--background);
+  --fc-classic-faint: color-mix(in oklab, var(--foreground) 4%, transparent);
+  --fc-classic-muted: color-mix(in oklab, var(--foreground) 8%, transparent);
+  --fc-classic-strong: color-mix(in oklab, var(--foreground) 14%, transparent);
+
+  /* chữ */
+  --fc-classic-foreground: var(--foreground);
+  --fc-classic-muted-foreground: var(--muted-foreground);
+  --fc-classic-faint-foreground: color-mix(
+    in oklab,
+    var(--muted-foreground) 60%,
+    transparent
+  );
+
+  /* viền */
+  --fc-classic-border: var(--border);
+  --fc-classic-strong-border: var(--input);
+
+  /* trạng thái */
+  --fc-classic-today: color-mix(in oklab, var(--primary) 8%, transparent);
+  --fc-classic-highlight: color-mix(in oklab, var(--primary) 16%, transparent);
+  --fc-classic-now: var(--destructive);
+
+  /* bo góc, cỡ tiêu đề */
+  --fc-classic-view-radius: var(--radius);
+  --fc-classic-event-radius: calc(var(--radius) - 4px);
+  --fc-classic-popover-radius: var(--radius);
+  --fc-classic-toolbar-title-font-size: 1.25rem;
+  --fc-classic-toolbar-title-font-weight: 600;
+
+  /* màu riêng cho buổi dạy thay */
+  --event-substitute: #b45309;
+  --event-substitute-foreground: #fff;
+}
+
+/* Theme classic chỉ vẽ viền trái/phải cho nút, bổ sung viền trên/dưới */
+button.fc-shadcn-button {
+  border-block-style: solid;
+  border-block-width: 1px;
+}
+
+/* nút liền nhau trong nhóm: chồng 1px để vạch ngăn không bị dày gấp đôi */
+button.fc-shadcn-button + button.fc-shadcn-button {
+  margin-inline-start: -1px;
+}

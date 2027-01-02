@@ -17,6 +17,8 @@ import type { SchoolClassData } from "@/types/class";
 import type { BranchData } from "@/types/branch";
 import { classService } from "@/services/class";
 import { branchService } from "@/services/branch";
+import { Plus } from "lucide-react";
+import { activeClass } from "@/config/defineClass";
 
 export default function ClassesPage() {
   const { user } = useAuth();
@@ -76,7 +78,10 @@ export default function ClassesPage() {
         id: "status",
         header: "Trạng thái",
         cell: ({ row }) => (
-          <Badge variant={row.original.isActive ? "default" : "secondary"}>
+          <Badge
+            variant={row.original.isActive ? "default" : "secondary"}
+            className={row.original.isActive ? activeClass : ""}
+          >
             {row.original.isActive ? "Đang mở" : "Đã đóng"}
           </Badge>
         ),
@@ -121,7 +126,7 @@ export default function ClassesPage() {
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold">Lớp học</h1>
         {canEdit && (
-          <FormDialog title="Thêm lớp" label="Thêm lớp">
+          <FormDialog title="Thêm lớp" label="Thêm lớp" prefixIcon={<Plus />}>
             {(close) => (
               <ClassForm
                 branches={branches}

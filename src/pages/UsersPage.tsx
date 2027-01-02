@@ -1,15 +1,26 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { CreateUserForm } from "@/components/users/CreateUserForm";
 import type { BranchData } from "@/types/branch";
 import { AppSelect } from "@/components/share/AppSelect";
-import { ROLES, type UserData, type UserListData } from "@/types/user";
+import {
+  ICON_BY_ROLE,
+  ROLES,
+  type UserData,
+  type UserListData,
+} from "@/types/user";
 import { DataTable, type DataTableColumn } from "@/components/share/DataTable";
 import { branchService } from "@/services/branch";
 import { userService } from "@/services/user";
 import { Badge } from "@/components/ui/badge";
 import { FormDialog } from "@/components/share/FormDialog";
+import { Plus, Search } from "lucide-react";
+import { activeClass } from "@/config/defineClass";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group";
 
 const NO_USERS: UserData[] = [];
 
@@ -69,7 +80,16 @@ export default function UsersPage() {
       {
         id: "role",
         header: "Vai trò",
-        cell: ({ row }) => ROLES[row.original.role],
+        cell: ({ row }) => {
+          const { icon: Icon, className } = ICON_BY_ROLE[row.original.role];
+
+          return (
+            <div className="flex items-center gap-2">
+              <Icon className={`h-4 w-4 ${className}`} />
+              {ROLES[row.original.role]}
+            </div>
+          );
+        },
       },
       {
         id: "branches",
@@ -80,7 +100,10 @@ export default function UsersPage() {
         id: "isActive",
         header: "Trạng thái",
         cell: ({ row }) => (
-          <Badge variant={row.original.isActive ? "default" : "secondary"}>
+          <Badge
+            variant={row.original.isActive ? "default" : "secondary"}
+            className={row.original.isActive ? activeClass : ""}
+          >
             {row.original.isActive ? "Hoạt động" : "Đã khóa"}
           </Badge>
         ),
@@ -113,7 +136,11 @@ export default function UsersPage() {
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold">Người dùng</h1>
 
-        <FormDialog title="Thêm người dùng" label="Thêm người dùng">
+        <FormDialog
+          title="Thêm người dùng"
+          label="Thêm người dùng"
+          prefixIcon={<Plus />}
+        >
           {(close) => (
             <CreateUserForm
               branches={branches}
@@ -127,13 +154,17 @@ export default function UsersPage() {
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <Input
-          className="max-w-xs"
-          aria-label="Tìm kiếm"
-          placeholder="Tìm tên hoặc số điện thoại"
-          value={filters.search}
-          onChange={(e) => change("search", e.target.value)}
-        />
+        <InputGroup className="max-w-xs">
+          <InputGroupAddon>
+            <Search />
+          </InputGroupAddon>
+          <InputGroupInput
+            aria-label="Tìm kiếm"
+            placeholder="Tìm tên hoặc số điện thoại"
+            value={filters.search}
+            onChange={(e) => change("search", e.target.value)}
+          />
+        </InputGroup>
         <AppSelect
           label="Vai trò"
           value={filters.role || "all"}

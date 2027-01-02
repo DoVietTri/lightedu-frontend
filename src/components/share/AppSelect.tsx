@@ -1,6 +1,7 @@
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
   SelectTrigger,
   SelectValue,
@@ -28,12 +29,18 @@ export function AppSelect({
       <SelectTrigger aria-label={label} className={`min-w-40 ${triggerClass}`}>
         <SelectValue />
       </SelectTrigger>
-      <SelectContent>
-        {Object.entries(items).map(([value, text]) => (
-          <SelectItem key={value} value={value}>
-            {text}
-          </SelectItem>
-        ))}
+      <SelectContent
+        onCloseAutoFocus={(e) => {
+          e.preventDefault();
+        }}
+      >
+        <SelectGroup>
+          {Object.entries(items).map(([value, text]) => (
+            <SelectItem key={value} value={value}>
+              {text}
+            </SelectItem>
+          ))}
+        </SelectGroup>
       </SelectContent>
     </Select>
   );

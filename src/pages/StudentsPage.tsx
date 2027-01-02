@@ -4,7 +4,6 @@ import { DataTable, type DataTableColumn } from "@/components/share/DataTable";
 import { FormDialog } from "@/components/share/FormDialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import type {
   StudentData,
   StudentFiltersPayload,
@@ -15,6 +14,13 @@ import { branchService } from "@/services/branch";
 import { studentService } from "@/services/student";
 import { StudentForm } from "@/components/students/StudentForm";
 import { StudentImport } from "@/components/students/StudentImport";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group";
+import { Import, Plus, Search } from "lucide-react";
+import { activeClass } from "@/config/defineClass";
 
 const NO_STUDENTS: StudentData[] = [];
 
@@ -97,7 +103,10 @@ export default function StudentsPage() {
         id: "status",
         header: "Trạng thái",
         cell: ({ row }) => (
-          <Badge variant={row.original.isActive ? "default" : "secondary"}>
+          <Badge
+            variant={row.original.isActive ? "default" : "secondary"}
+            className={row.original.isActive ? activeClass : ""}
+          >
             {row.original.isActive ? "Đang học" : "Đã nghỉ"}
           </Badge>
         ),
@@ -129,7 +138,11 @@ export default function StudentsPage() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-2xl font-semibold">Học viên</h1>
         <div className="flex gap-2">
-          <FormDialog title="Nhập từ Excel" label="Nhập Excel">
+          <FormDialog
+            title="Nhập từ Excel"
+            label="Nhập Excel"
+            prefixIcon={<Import />}
+          >
             {() => (
               <StudentImport
                 branches={branches}
@@ -137,7 +150,11 @@ export default function StudentsPage() {
               />
             )}
           </FormDialog>
-          <FormDialog title="Thêm học viên" label="Thêm học viên">
+          <FormDialog
+            title="Thêm học viên"
+            label="Thêm học viên"
+            prefixIcon={<Plus />}
+          >
             {(close) => (
               <StudentForm
                 branches={branches}
@@ -152,13 +169,17 @@ export default function StudentsPage() {
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <Input
-          className="max-w-xs"
-          aria-label="Tìm kiếm"
-          placeholder="Tên, mã HS hoặc SĐT phụ huynh"
-          value={filters.search}
-          onChange={(e) => change("search", e.target.value)}
-        />
+        <InputGroup className="max-w-xs">
+          <InputGroupAddon>
+            <Search />
+          </InputGroupAddon>
+          <InputGroupInput
+            aria-label="Tìm kiếm"
+            placeholder="Tên, mã HS hoặc SĐT phụ huynh"
+            value={filters.search}
+            onChange={(e) => change("search", e.target.value)}
+          />
+        </InputGroup>
         <AppSelect
           label="Cơ sở"
           value={filters.branchId || "all"}

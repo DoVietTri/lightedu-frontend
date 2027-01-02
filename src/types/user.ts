@@ -1,3 +1,11 @@
+import {
+  Brush,
+  Crown,
+  Person,
+  User,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import type { BranchData } from "./branch";
 
 export enum RoleEnum {
@@ -14,6 +22,34 @@ export const ROLES: Record<RoleEnum, string> = {
   [RoleEnum.TEACHER]: "Giáo viên",
   [RoleEnum.GUARDIAN]: "Phụ huynh",
   [RoleEnum.STUDENT]: "Học sinh",
+};
+
+interface RoleIconConfig {
+  icon: LucideIcon;
+  className: string;
+}
+
+export const ICON_BY_ROLE: Record<RoleEnum, RoleIconConfig> = {
+  [RoleEnum.ADMIN]: {
+    icon: Crown,
+    className: "text-orange-700 dark:text-orange-300",
+  },
+  [RoleEnum.STAFF]: {
+    icon: User,
+    className: "text-green-700 dark:text-green-300",
+  },
+  [RoleEnum.TEACHER]: {
+    icon: Brush,
+    className: "text-sky-700 dark:text-sky-300",
+  },
+  [RoleEnum.GUARDIAN]: {
+    icon: Users,
+    className: "text-pink-700 dark:text-pink-300",
+  },
+  [RoleEnum.STUDENT]: {
+    icon: Person,
+    className: "text-blue-700 dark:text-blue-300",
+  },
 };
 
 export enum ActiveStatusEnum {

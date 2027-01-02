@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
+  BADGE_CLASS_BY_INVOICE_STATUS,
   INVOICE_STATUS,
   InvoiceStatusEnum,
   type InvoiceData,
@@ -20,6 +21,12 @@ import type { SchoolClassData } from "@/types/class";
 import { branchService } from "@/services/branch";
 import { classService } from "@/services/class";
 import { invoiceService } from "@/services/invoice";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group";
+import { Plus, Search } from "lucide-react";
 
 const NO_INVOICES: InvoiceData[] = [];
 
@@ -71,6 +78,7 @@ const columns: DataTableColumn<InvoiceData>[] = [
             ? "default"
             : "secondary"
         }
+        className={BADGE_CLASS_BY_INVOICE_STATUS[row.original.status]}
       >
         {INVOICE_STATUS[row.original.status]}
       </Badge>
@@ -138,7 +146,11 @@ export default function InvoicesPage() {
     <div className="grid gap-4">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold">Học phí</h1>
-        <FormDialog title="Lập phiếu thu theo lớp" label="Lập phiếu thu">
+        <FormDialog
+          title="Lập phiếu thu theo lớp"
+          label="Lập phiếu thu"
+          prefixIcon={<Plus />}
+        >
           {() => (
             <GenerateForm
               classes={classes}
@@ -149,13 +161,17 @@ export default function InvoicesPage() {
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <Input
-          className="max-w-xs"
-          aria-label="Tìm kiếm"
-          placeholder="Tên, mã HS hoặc mã phiếu"
-          value={filters.search}
-          onChange={(e) => change("search", e.target.value)}
-        />
+        <InputGroup className="max-w-xs">
+          <InputGroupAddon>
+            <Search />
+          </InputGroupAddon>
+          <InputGroupInput
+            aria-label="Tìm kiếm"
+            placeholder="Tên, mã HS hoặc mã phiếu"
+            value={filters.search}
+            onChange={(e) => change("search", e.target.value)}
+          />
+        </InputGroup>
         <Input
           type="month"
           className="w-44"

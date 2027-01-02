@@ -11,15 +11,17 @@ import {
 type Props = {
   title: string;
   label: string;
+  prefixIcon?: ReactNode;
   children: (close: () => void) => ReactNode;
 };
 
-export function FormDialog({ title, label, children }: Props) {
+export function FormDialog({ title, label, prefixIcon, children }: Props) {
   const [open, setOpen] = useState(false);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="outline" size="sm">
+          {prefixIcon}
           {label}
         </Button>
       </DialogTrigger>
