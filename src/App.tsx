@@ -13,6 +13,8 @@ import StudentsPage from "./pages/StudentsPage";
 import ClassesPage from "./pages/ClassesPage";
 import SchedulePage from "./pages/SchedulePage";
 import SchedulePageV2 from "./pages/SchedulePageV2";
+import AttendancesPage from "./pages/AttendancesPage";
+import AttendanceSheetPage from "./pages/AttendanceSheetPage";
 
 const pages: Record<string, ReactNode> = {
   "/": <HomePage />,
@@ -23,6 +25,8 @@ const pages: Record<string, ReactNode> = {
   "/classes": <ClassesPage />,
   "/schedule": <SchedulePage />,
   "/schedule-v2": <SchedulePageV2 />,
+  "/attendance": <AttendancesPage />,
+  "/attendance/:sessionId": <AttendanceSheetPage />,
 };
 
 export default function App() {
@@ -33,7 +37,7 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route element={<RequireAuth roles={ADMIN_PANEL_ROLES} />}>
             <Route element={<AdminLayout />}>
-              {flattenNav().map(({ url }) => (
+              {flattenNav().map(({ url, subRoutes = [] }) => (
                 <Route
                   key={url}
                   element={
@@ -44,7 +48,9 @@ export default function App() {
                     />
                   }
                 >
-                  <Route path={url} element={pages[url!]} />
+                  {[url!, ...subRoutes].map((path) => (
+                    <Route key={path} path={path} element={pages[path]} />
+                  ))}
                 </Route>
               ))}
             </Route>

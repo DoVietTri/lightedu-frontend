@@ -7,8 +7,10 @@ import {
   UserGroup,
   School,
   CalendarDays,
+  Rocket,
   type LucideIcon,
 } from "lucide-react";
+import { matchPath } from "react-router";
 
 export type NavItem = {
   title: string;
@@ -16,6 +18,7 @@ export type NavItem = {
   icon?: LucideIcon; // nên có ở cấp 1
   children?: NavItem[];
   roles: RoleEnum[];
+  subRoutes?: string[]; // trang con không hiện trên menu, dùng chung quyền
 };
 
 export interface NavGroup {
@@ -74,6 +77,13 @@ export const navGroups: NavGroup[] = [
           },
         ],
       },
+      {
+        title: "Điểm danh",
+        icon: Rocket,
+        roles: [RoleEnum.ADMIN, RoleEnum.STAFF, RoleEnum.TEACHER],
+        url: "/attendance",
+        subRoutes: ["/attendance/:sessionId"],
+      },
     ],
   },
   {
@@ -103,7 +113,8 @@ export const navItems = navGroups.flatMap((group) => group.items);
 // Đường đi từ cấp 1 đến trang hiện tại, vd: [Đơn hàng, Đổi trả, Chờ duyệt]
 export function findTrail(path: string, items = navItems): NavItem[] {
   for (const item of items) {
-    if (item.url === path) return [item];
+    const patterns = item.url ? [item.url, ...(item.subRoutes ?? [])] : [];
+    if (patterns.some((pattern) => matchPath(pattern, path))) return [item];
     const trail = findTrail(path, item.children ?? []);
     if (trail.length) return [item, ...trail];
   }
