@@ -76,6 +76,12 @@ export const navGroups: NavGroup[] = [
           },
         ],
       },
+      {
+        title: "Lịch học",
+        icon: School,
+        roles: [RoleEnum.ADMIN, RoleEnum.STAFF, RoleEnum.TEACHER],
+        url: "/schedule",
+      },
     ],
   },
   {
