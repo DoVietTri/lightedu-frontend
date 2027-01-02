@@ -8,6 +8,7 @@ import {
   School,
   CalendarDays,
   Rocket,
+  CircleDollarSign,
   type LucideIcon,
 } from "lucide-react";
 import { matchPath } from "react-router";
@@ -83,6 +84,13 @@ export const navGroups: NavGroup[] = [
         roles: [RoleEnum.ADMIN, RoleEnum.STAFF, RoleEnum.TEACHER],
         url: "/attendance",
         subRoutes: ["/attendance/:sessionId"],
+      },
+      {
+        title: "Học phí",
+        icon: CircleDollarSign,
+        roles: [RoleEnum.ADMIN, RoleEnum.STAFF],
+        url: "/invoices",
+        subRoutes: ["/invoices/:id"],
       },
     ],
   },

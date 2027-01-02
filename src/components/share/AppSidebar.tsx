@@ -20,7 +20,7 @@ export default function AppSidebar() {
         .filter((g) => g.items.length > 0)
     : [];
   return (
-    <Sidebar collapsible="icon">
+    <Sidebar collapsible="icon" className="print:hidden">
       <SidebarHeader>
         <div className="flex h-10 items-center gap-2">
           <div className="grid size-8 shrink-0 place-items-center rounded-md bg-primary font-bold text-primary-foreground">

@@ -1,8 +1,8 @@
 export enum AttendanceStatusEnum {
-  PRESENT = "present",
-  LATE = "late",
-  EXCUSED = "excused",
-  ABSENT = "absent",
+  PRESENT = "PRESENT",
+  LATE = "LATE",
+  EXCUSED = "EXCUSED",
+  ABSENT = "ABSENT",
 }
 
 export interface AttendanceRecordData {

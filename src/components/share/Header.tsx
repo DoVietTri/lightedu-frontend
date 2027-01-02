@@ -31,7 +31,7 @@ export default function Header() {
   }, [dark]);
 
   return (
-    <header className="sticky top-0 z-10 flex h-14 items-center gap-2 border-b bg-background px-4">
+    <header className="sticky top-0 z-10 flex h-14 items-center gap-2 border-b bg-background px-4 print:hidden">
       <SidebarTrigger />
       <h1 className="truncate text-lg font-semibold">{title}</h1>
       <div className="ml-auto flex items-center gap-2">

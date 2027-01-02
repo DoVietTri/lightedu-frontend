@@ -15,6 +15,8 @@ import SchedulePage from "./pages/SchedulePage";
 import SchedulePageV2 from "./pages/SchedulePageV2";
 import AttendancesPage from "./pages/AttendancesPage";
 import AttendanceSheetPage from "./pages/AttendanceSheetPage";
+import InvoicesPage from "./pages/InvoicesPage";
+import InvoiceDetailPage from "./pages/InvoiceDetailPage";
 
 const pages: Record<string, ReactNode> = {
   "/": <HomePage />,
@@ -27,6 +29,8 @@ const pages: Record<string, ReactNode> = {
   "/schedule-v2": <SchedulePageV2 />,
   "/attendance": <AttendancesPage />,
   "/attendance/:sessionId": <AttendanceSheetPage />,
+  "/invoices": <InvoicesPage />,
+  "/invoices/:id": <InvoiceDetailPage />,
 };
 
 export default function App() {
