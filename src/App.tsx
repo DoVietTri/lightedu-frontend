@@ -12,6 +12,7 @@ import { ADMIN_PANEL_ROLES, canAccess, flattenNav } from "./config/nav";
 import StudentsPage from "./pages/StudentsPage";
 import ClassesPage from "./pages/ClassesPage";
 import SchedulePage from "./pages/SchedulePage";
+import SchedulePageV2 from "./pages/SchedulePageV2";
 
 const pages: Record<string, ReactNode> = {
   "/": <HomePage />,
@@ -21,6 +22,7 @@ const pages: Record<string, ReactNode> = {
   "/students": <StudentsPage />,
   "/classes": <ClassesPage />,
   "/schedule": <SchedulePage />,
+  "/schedule-v2": <SchedulePageV2 />,
 };
 
 export default function App() {

@@ -6,6 +6,7 @@ import {
   Houses,
   UserGroup,
   School,
+  CalendarDays,
   type LucideIcon,
 } from "lucide-react";
 
@@ -78,9 +79,20 @@ export const navGroups: NavGroup[] = [
       },
       {
         title: "Lịch học",
-        icon: School,
+        icon: CalendarDays,
         roles: [RoleEnum.ADMIN, RoleEnum.STAFF, RoleEnum.TEACHER],
-        url: "/schedule",
+        children: [
+          {
+            title: "Dạng danh sách",
+            url: "/schedule",
+            roles: [RoleEnum.ADMIN, RoleEnum.STAFF, RoleEnum.TEACHER],
+          },
+          {
+            title: "Dạng lịch",
+            url: "/schedule-v2",
+            roles: [RoleEnum.ADMIN, RoleEnum.STAFF, RoleEnum.TEACHER],
+          },
+        ],
       },
     ],
   },

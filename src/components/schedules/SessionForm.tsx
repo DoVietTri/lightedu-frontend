@@ -8,9 +8,12 @@ import type { RoomData } from "@/types/branch";
 import { today } from "@/lib/date";
 import { scheduleService } from "@/services/schedule";
 
+export type SlotDefaults = { date: string; startTime: string; endTime: string };
+
 // có session: sửa buổi; không có: tạo buổi học bù
 type Props = {
   session?: SessionData;
+  initial?: SlotDefaults;
   classes: SchoolClassData[];
   rooms: RoomData[];
   teachers: TeacherData[];
@@ -19,6 +22,7 @@ type Props = {
 
 export function SessionForm({
   session,
+  initial,
   classes,
   rooms,
   teachers,
@@ -67,27 +71,29 @@ export function SessionForm({
           name="classId"
           defaultValue={classes[0]?.id}
           items={Object.fromEntries(classes.map((c) => [c.id, c.name]))}
+          triggerClass="w-full sm:col-span-2"
         />
       )}
       <Input
         type="date"
         name="date"
         aria-label="Ngày"
-        defaultValue={session?.date ?? today()}
+        defaultValue={session?.date ?? initial?.date ?? today()}
         required
+        className="sm:col-span-2"
       />
       <Input
         type="time"
         name="startTime"
         aria-label="Giờ bắt đầu"
-        defaultValue={session?.startTime.slice(0, 5)}
+        defaultValue={session?.startTime.slice(0, 5) ?? initial?.startTime}
         required
       />
       <Input
         type="time"
         name="endTime"
         aria-label="Giờ kết thúc"
-        defaultValue={session?.endTime.slice(0, 5)}
+        defaultValue={session?.endTime.slice(0, 5) ?? initial?.endTime}
         required
       />
       <AppSelect
